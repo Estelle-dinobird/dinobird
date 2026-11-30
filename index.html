@@ -1510,14 +1510,14 @@ class Component extends DCLogic {
             const backdrop = mode === "landscape" ? "#eef1f4" : mode === "spread" ? "#8a8a8a" : mode === "split" ? "#10284a" : "#1a1a1a";
             let portraitN = 0;
             o.slides = GAL.map((g, gi) => {
-              const portrait = g[1] < 1 && !nar && mode !== "spread";
-              const side = portrait ? (portraitN++ % 2 === 0 ? "right" : "left") : "";
+              const portrait = g[1] < 1 && mode !== "spread";
+              const side = portrait ? (nar ? "right" : (portraitN++ % 2 === 0 ? "right" : "left")) : "";
               return {
                 src: "media/sections/" + g[0],
                 alt: s.cat + " 컨셉 사진 " + (gi + 2),
                 wrap: area + " overflow: hidden; background: " + (portrait ? backdrop : "transparent") + "; transition: opacity 700ms ease; pointer-events: none; opacity: " + (cur === gi + 1 ? 1 : 0) + ";",
                 style: portrait
-                  ? "position: absolute; top: 0; bottom: 0; " + side + ": clamp(0px, 7vw, 120px); height: 100%; width: auto; aspect-ratio: " + g[1] + "; object-fit: cover; display: block; user-select: none;" + (g[2] === "color" ? "" : mono)
+                  ? "position: absolute; top: 0; bottom: 0; " + side + ": " + (nar ? "0px" : "clamp(0px, 7vw, 120px)") + "; height: 100%; width: auto; aspect-ratio: " + g[1] + "; object-fit: cover; display: block; user-select: none;" + (g[2] === "color" ? "" : mono)
                   : "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; user-select: none;" + (g[2] === "color" ? "" : mono)
               };
             });

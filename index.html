@@ -1767,5 +1767,22 @@ class Component extends DCLogic {
 }
 
 </script>
+<style>html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; } .lenis.lenis-stopped { overflow: hidden; }</style>
+<script src="./vendor/lenis.min.js" defer></script>
+<script>
+window.addEventListener("load", function () {
+  if (!window.Lenis || matchMedia("(pointer: coarse)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var lenis = new Lenis({ duration: 1.2, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, wheelMultiplier: 0.9, prevent: function (n) { return n && n.closest && n.closest("[data-lenis-prevent]"); } });
+  window.__lenis = lenis;
+  function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  var nativeTo = window.scrollTo.bind(window);
+  window.scrollTo = function (a, b) {
+    var y = typeof a === "number" ? b : (a && a.top);
+    if (typeof y === "number" && !(a && a.behavior === "smooth")) lenis.scrollTo(y, { immediate: true, force: true });
+    return nativeTo.apply(window, arguments);
+  };
+});
+</script>
 </body>
 </html>

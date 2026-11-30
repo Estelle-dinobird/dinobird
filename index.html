@@ -1772,10 +1772,11 @@ class Component extends DCLogic {
 <script>
 window.addEventListener("load", function () {
   if (!window.Lenis || matchMedia("(pointer: coarse)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var lenis = new Lenis({ duration: 1.2, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, wheelMultiplier: 0.9, prevent: function (n) { return n && n.closest && n.closest("[data-lenis-prevent]"); } });
+  var lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1.1, autoResize: true, prevent: function (n) { return n && n.closest && n.closest("[data-lenis-prevent]"); } });
   window.__lenis = lenis;
   function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
   requestAnimationFrame(raf);
+  setInterval(function () { lenis.resize(); }, 1500);
   var nativeTo = window.scrollTo.bind(window);
   window.scrollTo = function (a, b) {
     var y = typeof a === "number" ? b : (a && a.top);

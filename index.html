@@ -758,38 +758,31 @@
               <a href="#" onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</a>
             </sc-for>
           </div>
-          <sc-if value="{{ workEmpty }}" hint-placeholder-val="{{ true }}">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(14px, 2vw, 26px); padding: 22px 0 clamp(60px, 8vw, 110px);">
-              <sc-for list="{{ workPlaceholders }}" as="w" hint-placeholder-count="3">
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                  <div style="aspect-ratio: 4 / 5; background: #f1f1f1; display: flex; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em; color: #6b6b6b;">{{ w.no }} — COMING SOON</div>
-                  <div style="height: 1px; background: #dcdcdc;"></div>
-                </div>
-              </sc-for>
-            </div>
-          </sc-if>
-          <sc-if value="{{ workHas }}" hint-placeholder-val="{{ false }}">
-            <div style="{{ workGrid }}">
-              <sc-for list="{{ workItems }}" as="w" hint-placeholder-count="5">
-                <article style="{{ w.box }}">
-                  <a href="{{ w.href }}" target="{{ w.target }}" rel="noopener" onClick="{{ w.click }}" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #111111;" style-hover="opacity: 0.82;">
-                    <div style="{{ w.media }}">
-                      <img src="{{ w.img }}" alt="{{ w.title }}" loading="lazy" onError="{{ hideImg }}" onLoad="{{ showImg }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 500ms ease;">
-                      <span style="position: absolute; left: 14px; top: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.22em; color: #ffffff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);">{{ w.no }}</span>
-                    </div>
-                    <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline;">
-                      <h2 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: {{ w.titleSize }}; line-height: 1.05; letter-spacing: -0.02em;">{{ w.title }}</h2>
-                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; color: #6b6b6b; white-space: nowrap;">{{ w.year }}</span>
-                      <p style="margin: 0; grid-column: 1 / -1; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 15.5px; line-height: 1.45; color: #333333;">{{ w.meta }}</p>
-                      <sc-if value="{{ w.hasDesc }}" hint-placeholder-val="{{ false }}">
-                        <p style="margin: 0; grid-column: 1 / -1; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 13.5px; line-height: 1.75; color: #4a4a4a; text-wrap: pretty;">{{ w.desc }}</p>
-                      </sc-if>
-                    </div>
-                  </a>
-                </article>
-              </sc-for>
-            </div>
-          </sc-if>
+          <div style="padding: 22px 0 clamp(70px, 9vw, 130px);">
+            <sc-for list="{{ workBands }}" as="w" hint-placeholder-count="4">
+              <article style="{{ w.band }}" style-hover="{{ w.hover }}">
+                <a href="{{ w.href }}" target="{{ w.target }}" rel="noopener" onClick="{{ w.click }}" style="{{ w.grid }}">
+                  <div style="min-width: 0;">
+                    <h2 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: clamp(24px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.025em; word-break: keep-all;">{{ w.title }}<sc-if value="{{ w.hasSup }}" hint-placeholder-val="{{ false }}"><span style="font-size: 0.42em; letter-spacing: 0.02em; vertical-align: 0.15em; margin-left: 0.35em;">{{ w.sup }}</span></sc-if></h2>
+                    <sc-if value="{{ w.hasImg }}" hint-placeholder-val="{{ false }}">
+                      <div style="position: relative; margin-top: 14px; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; background: rgba(0, 0, 0, 0.08);">
+                        <img src="{{ w.img }}" alt="{{ w.title }}" loading="lazy" onError="{{ hideImg }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+                      </div>
+                    </sc-if>
+                  </div>
+                  <div style="min-width: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 13.5px; line-height: 1.45;">
+                    <p style="margin: 0;">{{ w.date }}</p>
+                    <p style="margin: 0;">{{ w.cat }}</p>
+                    <p style="margin: 0;">{{ w.client }}</p>
+                  </div>
+                  <div style="min-width: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 13.5px; line-height: 1.5;">
+                    <p style="margin: 0; font-weight: 600;">{{ w.role }}</p>
+                    <p style="margin: 6px 0 0; text-wrap: pretty; word-break: keep-all;">{{ w.desc }}</p>
+                  </div>
+                </a>
+              </article>
+            </sc-for>
+          </div>
         </div>
       </sc-if>
 
@@ -1219,32 +1212,37 @@ class Component extends DCLogic {
         const nar = !!s.narrow;
         const tabFF = "font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 12.5px; letter-spacing: 0.12em; padding: 6px 0; text-decoration: none; ";
         return {
-          workHas: list.length > 0,
-          workEmpty: all.length === 0,
-          workPlaceholders: [{ no: "01" }, { no: "02" }, { no: "03" }],
+          workBands: (() => {
+            const PAL = ["#f6c5d0", "#dcdcdc", "#fbf1a8", "#a9cff0", "#f4d2d6", "#a9a3d6", "#ef7b6f", "#ffffff", "#d8eec2", "#ddd2f7"];
+            const CATCOL = { "PURE": "#a9cff0", "HOT COLOR": "#f6c5d0", "STREET": "#a9a3d6", "DIRECTOR": "#dcdcdc", "ERA": "#d8eec2" };
+            const items = list.length ? list.map((w) => ({
+              title: w.title, sup: w.sup || "", date: w.year || "", cat: w.category || "", client: w.client || "",
+              role: w.role || "", desc: w.desc || "", img: w.image || "", link: w.link || "", color: w.color || CATCOL[String(w.section || "").toUpperCase()] || ""
+            })) : [
+              { title: "Coming soon", sup: "01", date: "2027", cat: "Project", client: "DINOBIRD", role: "첫 프로젝트 공개 예정", desc: "다이노버드 아티스트와 함께한 첫 번째 작업이 곧 이곳에 올라옵니다." },
+              { title: "Coming soon", sup: "02", date: "2027", cat: "Campaign", client: "DINOBIRD", role: "공개 예정", desc: "브랜드·광고·공연 협업 프로젝트를 준비하고 있습니다." },
+              { title: "Coming soon", sup: "03", date: "2027", cat: "Stage", client: "DINOBIRD", role: "공개 예정", desc: "새로운 시대의 무대를 준비하고 있습니다." },
+              { title: "Work with DINOBIRD", sup: "", date: "Anytime", cat: "Casting & Collaboration", client: "", role: "협업 문의", desc: "캐스팅, 안무 제작, 브랜드 협업 — 브리프 한 줄로 시작해도 괜찮습니다.", contact: true }
+            ];
+            const n = items.length;
+            return items.map((w, i) => {
+              const bg = w.color || PAL[i % PAL.length];
+              const rot = nar ? 0 : (i % 3 === 0 ? -0.35 : i % 3 === 1 ? 0.3 : -0.15);
+              const shift = nar ? 0 : (i % 2 ? 6 : -4);
+              const base = "position: relative; z-index: " + (i + 1) + "; background: " + bg + "; color: #111111; margin-top: " + (i === 0 ? "0" : (nar ? "-14px" : "-34px")) + "; max-height: " + (nar ? "none" : "236px") + "; overflow: hidden; transform: translateX(" + shift + "px) rotate(" + rot + "deg); box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 -6px 14px rgba(0, 0, 0, 0.06); transition: transform 260ms ease, max-height 420ms ease;";
+              const href = w.contact ? "#/contact" : (w.link || "#");
+              return {
+                title: w.title, sup: w.sup, hasSup: !!w.sup, date: w.date, cat: w.cat, client: w.client, role: w.role, desc: w.desc,
+                img: w.img || "", hasImg: !!w.img,
+                band: base,
+                hover: nar ? "" : "z-index: " + (n + 5) + "; max-height: 900px; transform: translateX(" + shift + "px) translateY(-10px) rotate(0deg);",
+                grid: (nar ? "display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; padding: 18px 18px 30px;" : "display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.42fr) minmax(0, 0.9fr); gap: 20px; padding: 18px clamp(18px, 2vw, 28px) 44px;") + " text-decoration: none; color: inherit;",
+                href, target: w.link && !w.contact ? "_blank" : "_self",
+                click: (e) => { if (w.contact) { if (e && e.preventDefault) e.preventDefault(); this.nav("contact")(e); return; } if (!w.link && e && e.preventDefault) e.preventDefault(); }
+              };
+            });
+          })(),
           workTabs: all.length ? cats.map((c) => ({ label: c, style: tabFF + (c === cur ? "color: #111111; font-weight: 700; border-bottom: 2px solid #111111;" : "color: #6b6b6b; font-weight: 500; border-bottom: 2px solid transparent;"), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ workCat: c }); } })) : [],
-          workGrid: nar ? "display: flex; flex-direction: column; gap: 40px; padding: 22px 0 70px;" : "display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) clamp(16px, 2vw, 28px); padding: 26px 0 clamp(70px, 9vw, 120px); align-items: start;",
-          workItems: list.map((w, i) => {
-            const pat = i % 5;
-            const span = nar ? "" : (pat === 0 ? "grid-column: 1 / span 4;" : pat === 1 ? "grid-column: 5 / span 2; margin-top: clamp(60px, 10vw, 160px);" : pat === 2 ? "grid-column: 1 / span 2;" : pat === 3 ? "grid-column: 3 / span 2; margin-top: clamp(40px, 6vw, 100px);" : "grid-column: 5 / span 2;");
-            const ratio = nar ? "4 / 5" : (pat === 0 ? "16 / 10" : "4 / 5");
-            const href = w.link || "#";
-            return {
-              no: String(i + 1).padStart(2, "0"),
-              title: w.title,
-              year: w.year || "",
-              meta: [w.client, w.role, w.category].filter(Boolean).join(" · "),
-              desc: w.desc || "",
-              hasDesc: !!w.desc,
-              img: w.image || "",
-              href,
-              target: w.link ? "_blank" : "_self",
-              click: (e) => { if (!w.link && e && e.preventDefault) e.preventDefault(); },
-              box: span + " min-width: 0;",
-              media: "position: relative; width: 100%; aspect-ratio: " + ratio + "; overflow: hidden; background: #ededed;",
-              titleSize: !nar && pat === 0 ? "clamp(26px, 2.6vw, 40px)" : "clamp(19px, 1.7vw, 24px)"
-            };
-          })
         };
       })(),
       showAnnotations: this.props.showAnnotations ?? false,

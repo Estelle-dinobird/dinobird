@@ -796,7 +796,7 @@
                 <section style="margin-top: 18px; background: {{ wd.bg }}; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3vw, 40px) 0 clamp(26px, 3.4vw, 44px);">
                   <img src="{{ wd.hero }}" alt="{{ wd.title }} 초대장" style="display: block; width: min(100%, 640px); height: auto; animation: dinoRise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;">
                   <sc-if value="{{ wd.hasCount }}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px; color: #fff6ee; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
+                    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px; color: #1e1c1e; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
                       <span style="font-weight: 800; font-size: clamp(44px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.05em;">{{ wd.dday }}</span>
                       <span style="font-weight: 600; font-size: 13px; letter-spacing: 0.04em;">{{ wd.countNote }}</span>
                     </div>
@@ -1318,7 +1318,7 @@ class Component extends DCLogic {
           wd: (() => {
             const PAL2 = ["#f4d2d6", "#a9a3d6", "#ef7b6f", "#ffffff", "#f6c5d0", "#dcdcdc", "#fbf1a8", "#a9cff0"];
             const i = (s.workOpen || 1) - 1, w = all[i] || {};
-            const bg = w.color || PAL2[i % PAL2.length];
+            const bg = w.pageBg || w.color || PAL2[i % PAL2.length];
             const nx = all[i + 1];
             let dday = "", hasCount = false;
             if (w.countdown) { const t = Date.parse(w.countdown); if (!isNaN(t)) { const days = Math.ceil((t - Date.now()) / 864e5); hasCount = true; dday = days > 0 ? "D-" + days : days === 0 ? "D-DAY" : "SEE YOU AGAIN"; } }

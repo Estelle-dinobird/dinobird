@@ -796,7 +796,7 @@
                 <section style="margin-top: 18px; background: {{ wd.bg }}; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3vw, 40px) 0 clamp(26px, 3.4vw, 44px);">
                   <img src="{{ wd.hero }}" alt="{{ wd.title }} 초대장" style="display: block; width: min(100%, 640px); height: auto; animation: dinoRise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;">
                   <sc-if value="{{ wd.hasCount }}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px; color: #1e1c1e; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
+                    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px; color: {{ wd.heroInk }}; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
                       <span style="font-weight: 800; font-size: clamp(44px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.05em;">{{ wd.dday }}</span>
                       <span style="font-weight: 600; font-size: 13px; letter-spacing: 0.04em;">{{ wd.countNote }}</span>
                     </div>
@@ -1325,7 +1325,7 @@ class Component extends DCLogic {
             if (w.countdown) { const t = Date.parse(w.countdown); if (!isNaN(t)) { const days = Math.ceil((t - Date.now()) / 864e5); hasCount = true; dday = days > 0 ? "D-" + days : days === 0 ? "D-DAY" : "SEE YOU AGAIN"; } }
             const tick = (w.ticker || "COMING SOON ✦ DINOBIRD ✦ WE CREATE THE ERA ✦ ") ;
             return {
-              hasHero: !!w.hero, noHero: !w.hero, hero: w.hero || "",
+              hasHero: !!w.hero, noHero: !w.hero, hero: w.hero || "", heroInk: w.heroInk || "#1e1c1e",
               title: w.title || "", tparts: ringParts(w.title), nextParts: ringParts(nx ? nx.title : ""), kicker: (w.category || "NEWS").toUpperCase() + " " + (w.sup || String(i + 1).padStart(2, "0")), date: w.year || "",
               bg, stamp: w.stamp || "SOON", hasCount, dday, countNote: w.countNote || "", lead: w.lead || w.desc || "",
               ticker: Array(6).fill(tick).join(""),

@@ -1226,6 +1226,7 @@ class Component extends DCLogic {
               { title: "Coming soon", sup: "03", date: "2027", cat: "Stage", client: "DINOBIRD", role: "공개 예정", desc: "새로운 시대의 무대를 준비하고 있습니다." },
               { title: "Work with DINOBIRD", sup: "", date: "Anytime", cat: "Casting & Collaboration", client: "", role: "협업 문의", desc: "캐스팅, 안무 제작, 브랜드 협업 — 브리프 한 줄로 시작해도 괜찮습니다.", contact: true }
             ];
+            if (list.length) items.push({ title: "Work with DINOBIRD", sup: "", date: "Anytime", cat: "Casting & Collaboration", client: "", role: "협업 문의", desc: "캐스팅, 안무 제작, 브랜드 협업 — 브리프 한 줄로 시작해도 괜찮습니다.", contact: true });
             const n = items.length;
             return items.map((w, i) => {
               const bg = w.color || PAL[i % PAL.length];

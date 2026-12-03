@@ -768,7 +768,7 @@
               <article style="{{ w.band }}" style-hover="{{ w.hover }}">
                 <a href="{{ w.href }}" target="{{ w.target }}" rel="noopener" onClick="{{ w.click }}" style="{{ w.grid }}">
                   <div style="min-width: 0;">
-                    <h2 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: clamp(24px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.025em; word-break: keep-all;">{{ w.title }}<sc-if value="{{ w.hasSup }}" hint-placeholder-val="{{ false }}"><span style="font-size: 0.42em; letter-spacing: 0.02em; vertical-align: 0.15em; margin-left: 0.35em;">{{ w.sup }}</span></sc-if></h2>
+                    <h2 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: clamp(24px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.025em; word-break: keep-all;"><sc-for list="{{ w.tparts }}" as="tp" hint-placeholder-count="1">{{ tp.t }}<sc-if value="{{ tp.ring }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-block; width: 0.22em; height: 0.22em; border: 0.055em solid currentColor; border-radius: 50%; box-sizing: border-box; margin-left: 0.06em; vertical-align: baseline;"></span></sc-if></sc-for><sc-if value="{{ w.hasSup }}" hint-placeholder-val="{{ false }}"><span style="font-size: 0.42em; letter-spacing: 0.02em; vertical-align: 0.15em; margin-left: 0.35em;">{{ w.sup }}</span></sc-if></h2>
                     <sc-if value="{{ w.hasImg }}" hint-placeholder-val="{{ false }}">
                       <div style="position: relative; margin-top: 14px; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; background: rgba(0, 0, 0, 0.08);">
                         <img src="{{ w.img }}" alt="{{ w.title }}" loading="lazy" onError="{{ hideImg }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
@@ -808,7 +808,7 @@
                 <div style="display: flex; justify-content: space-between; gap: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em;">
                   <span>{{ wd.kicker }}</span><span>{{ wd.date }}</span>
                 </div>
-                <h1 style="position: relative; z-index: 1; margin: clamp(40px, 7vw, 110px) 0 0; max-width: 11em; padding-right: clamp(84px, 10vw, 150px); font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 124px); line-height: 0.98; letter-spacing: -0.045em; word-break: keep-all;">{{ wd.title }}</h1>
+                <h1 style="position: relative; z-index: 1; margin: clamp(40px, 7vw, 110px) 0 0; max-width: 11em; padding-right: clamp(84px, 10vw, 150px); font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 124px); line-height: 0.98; letter-spacing: -0.045em; word-break: keep-all;"><sc-for list="{{ wd.tparts }}" as="tp" hint-placeholder-count="1">{{ tp.t }}<sc-if value="{{ tp.ring }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-block; width: 0.22em; height: 0.22em; border: 0.055em solid currentColor; border-radius: 50%; box-sizing: border-box; margin-left: 0.06em; vertical-align: baseline;"></span></sc-if></sc-for></h1>
                 <div aria-hidden="true" style="position: absolute; right: clamp(16px, 3.4vw, 48px); top: clamp(48px, 6vw, 80px); width: clamp(76px, 8.5vw, 124px); height: clamp(76px, 8.5vw, 124px); animation: dinoSpinPlain 16s linear infinite;">
                   <svg viewBox="0 0 200 200" width="100%" height="100%"><defs><path id="dnStk" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs><circle cx="100" cy="100" r="96" fill="#111111"></circle><text fill="#ffffff" style="font: 800 19px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; letter-spacing: 4px;"><textPath href="#dnStk">COMING SOON · COMING SOON · </textPath></text><text x="100" y="114" text-anchor="middle" fill="#ffffff" style="font: 800 40px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;">{{ wd.stamp }}</text></svg>
                 </div>
@@ -846,7 +846,7 @@
               <sc-if value="{{ wd.hasNext }}" hint-placeholder-val="{{ false }}">
                 <a href="#" onClick="{{ wd.next }}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(44px, 6vw, 80px); padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px); background: {{ wd.nextBg }}; color: #111111; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;" style-hover="transform: translateY(-4px);">
                   <span style="font-weight: 700; font-size: 11px; letter-spacing: 0.24em;">NEXT</span>
-                  <span style="font-weight: 800; font-size: clamp(20px, 2.6vw, 36px); letter-spacing: -0.03em; text-align: right;">{{ wd.nextTitle }} →</span>
+                  <span style="font-weight: 800; font-size: clamp(20px, 2.6vw, 36px); letter-spacing: -0.03em; text-align: right;"><sc-for list="{{ wd.nextParts }}" as="tp" hint-placeholder-count="1">{{ tp.t }}<sc-if value="{{ tp.ring }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-block; width: 0.22em; height: 0.22em; border: 0.055em solid currentColor; border-radius: 50%; box-sizing: border-box; margin-left: 0.06em; vertical-align: baseline;"></span></sc-if></sc-for> →</span>
                 </a>
               </sc-if>
             </div>
@@ -999,6 +999,7 @@ const parseRoute = () => {
   if (["about", "letter", "contact"].indexOf(p) >= 0) return { page: p };
   return { page: "home" };
 };
+const ringParts = (t) => String(t || "").split(/(DINOBIRD)/).filter((x) => x !== "").map((x) => ({ t: x, ring: x === "DINOBIRD" }));
 const slugify = (s) => "dino-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 class Component extends DCLogic {
@@ -1303,7 +1304,7 @@ class Component extends DCLogic {
               const base = "position: relative; z-index: " + (i + 1) + "; background: " + bg + "; color: #111111; margin-top: " + (i === 0 ? "0" : (nar ? "-14px" : "-34px")) + "; max-height: " + (nar ? "none" : "236px") + "; overflow: hidden; transform: translateX(" + shift + "px) rotate(" + rot + "deg); box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 -6px 14px rgba(0, 0, 0, 0.06); transition: transform 260ms ease, max-height 420ms ease;";
               const href = w.contact ? "#/contact" : (w.link || (w.idx ? "#/work/" + w.idx : "#"));
               return {
-                title: w.title, sup: w.sup, hasSup: !!w.sup, date: w.date, cat: w.cat, client: w.client, role: w.role, desc: w.desc,
+                title: w.title, tparts: ringParts(w.title), sup: w.sup, hasSup: !!w.sup, date: w.date, cat: w.cat, client: w.client, role: w.role, desc: w.desc,
                 img: w.img || "", hasImg: !!w.img,
                 band: base,
                 hover: nar ? "" : "z-index: " + (n + 5) + "; max-height: 900px; transform: translateX(" + shift + "px) translateY(-10px) rotate(0deg);",
@@ -1325,7 +1326,7 @@ class Component extends DCLogic {
             const tick = (w.ticker || "COMING SOON ✦ DINOBIRD ✦ WE CREATE THE ERA ✦ ") ;
             return {
               hasHero: !!w.hero, noHero: !w.hero, hero: w.hero || "",
-              title: w.title || "", kicker: (w.category || "NEWS").toUpperCase() + " " + (w.sup || String(i + 1).padStart(2, "0")), date: w.year || "",
+              title: w.title || "", tparts: ringParts(w.title), nextParts: ringParts(nx ? nx.title : ""), kicker: (w.category || "NEWS").toUpperCase() + " " + (w.sup || String(i + 1).padStart(2, "0")), date: w.year || "",
               bg, stamp: w.stamp || "SOON", hasCount, dday, countNote: w.countNote || "", lead: w.lead || w.desc || "",
               ticker: Array(6).fill(tick).join(""),
               info: (Array.isArray(w.info) ? w.info : []).map((r) => ({ k: r[0], v: r[1] })),

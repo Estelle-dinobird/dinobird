@@ -37,6 +37,7 @@
   a:hover { color: #6b6b6b; }
   ::selection { background: #111111; color: #ffffff; }
   @keyframes dinoFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dinoSpinPlain { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes dinoSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
   @keyframes dinoWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes dinoMarqL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -748,6 +749,7 @@
 
       <sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}">
         <div style="padding: 0 clamp(18px, 3vw, 40px);">
+          <sc-if value="{{ workList }}" hint-placeholder-val="{{ true }}">
           <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 28px; padding: clamp(34px, 6vw, 80px) 0 clamp(18px, 2.4vw, 28px); border-bottom: 1px solid #111111;">
             <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0; flex: 0 1 auto;">
               <span style="font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em; color: #6b6b6b; white-space: nowrap;">DINOBIRD ISSUE 2026 — PORTFOLIO</span>
@@ -785,6 +787,56 @@
               </article>
             </sc-for>
           </div>
+          </sc-if>
+          <sc-if value="{{ workDetail }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: clamp(18px, 3vw, 34px) 0 clamp(70px, 9vw, 130px); animation: dinoFade 420ms ease both;">
+              <a href="#/work" onClick="{{ wd.back }}" style="display: inline-flex; align-items: center; gap: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em; color: #111111; text-decoration: none;" style-hover="color: #6b6b6b;">← WORK</a>
+              <section style="position: relative; margin-top: 18px; background: {{ wd.bg }}; color: #111111; overflow: hidden; padding: clamp(22px, 3.4vw, 48px) clamp(18px, 3.4vw, 48px) clamp(26px, 4vw, 56px);">
+                <div style="display: flex; justify-content: space-between; gap: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em;">
+                  <span>{{ wd.kicker }}</span><span>{{ wd.date }}</span>
+                </div>
+                <h1 style="position: relative; z-index: 1; margin: clamp(40px, 7vw, 110px) 0 0; max-width: 11em; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 124px); line-height: 0.98; letter-spacing: -0.045em; word-break: keep-all;">{{ wd.title }}</h1>
+                <div aria-hidden="true" style="position: absolute; right: clamp(-30px, -1vw, 0px); top: clamp(56px, 8vw, 96px); width: clamp(120px, 15vw, 210px); height: clamp(120px, 15vw, 210px); animation: dinoSpinPlain 16s linear infinite;">
+                  <svg viewBox="0 0 200 200" width="100%" height="100%"><defs><path id="dnStk" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs><circle cx="100" cy="100" r="96" fill="#111111"></circle><text fill="#ffffff" style="font: 800 19px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; letter-spacing: 4px;"><textPath href="#dnStk">COMING SOON · COMING SOON · </textPath></text><text x="100" y="114" text-anchor="middle" fill="#ffffff" style="font: 800 40px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;">{{ wd.stamp }}</text></svg>
+                </div>
+                <sc-if value="{{ wd.hasCount }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: baseline; gap: 14px; margin-top: clamp(26px, 4vw, 50px); font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
+                    <span style="font-weight: 800; font-size: clamp(54px, 9vw, 150px); line-height: 0.9; letter-spacing: -0.05em;">{{ wd.dday }}</span>
+                    <span style="font-weight: 600; font-size: clamp(13px, 1.2vw, 16px); line-height: 1.5;">{{ wd.countNote }}</span>
+                  </div>
+                </sc-if>
+                <p style="margin: clamp(24px, 3vw, 40px) 0 0; max-width: 34em; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 600; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.6; word-break: keep-all;">{{ wd.lead }}</p>
+              </section>
+              <div aria-hidden="true" style="overflow: hidden; background: #111111; color: {{ wd.bg }}; padding: 10px 0; white-space: nowrap;">
+                <div style="display: inline-block; animation: dinoMarqL 26s linear infinite; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.18em;">{{ wd.ticker }}{{ wd.ticker }}</div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(28px, 4vw, 64px); padding-top: clamp(34px, 5vw, 64px);">
+                <dl style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
+                  <sc-for list="{{ wd.info }}" as="r" hint-placeholder-count="4">
+                    <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid #111111;">
+                      <dt style="font-weight: 700; font-size: 11px; letter-spacing: 0.2em; padding-top: 3px;">{{ r.k }}</dt>
+                      <dd style="margin: 0; font-size: 15px; line-height: 1.55; word-break: keep-all;">{{ r.v }}</dd>
+                    </div>
+                  </sc-for>
+                </dl>
+                <div style="font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
+                  <sc-for list="{{ wd.body }}" as="t" hint-placeholder-count="2">
+                    <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.95; color: #3a3a3a; word-break: keep-all;">{{ t.t }}</p>
+                  </sc-for>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;">
+                    <a href="#/letter" onClick="{{ wd.goLetter }}" style="display: inline-flex; align-items: center; padding: 13px 20px; background: #111111; color: #ffffff; border-radius: 999px; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-decoration: none;" style-hover="background: {{ wd.bg }}; color: #111111;">소식 먼저 받아보기 →</a>
+                    <a href="#/contact" onClick="{{ wd.goContact }}" style="display: inline-flex; align-items: center; padding: 12px 20px; border: 1px solid #111111; color: #111111; border-radius: 999px; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-decoration: none;" style-hover="background: #111111; color: #ffffff;">문의하기</a>
+                  </div>
+                </div>
+              </div>
+              <sc-if value="{{ wd.hasNext }}" hint-placeholder-val="{{ false }}">
+                <a href="#" onClick="{{ wd.next }}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(44px, 6vw, 80px); padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px); background: {{ wd.nextBg }}; color: #111111; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;" style-hover="transform: translateY(-4px);">
+                  <span style="font-weight: 700; font-size: 11px; letter-spacing: 0.24em;">NEXT</span>
+                  <span style="font-weight: 800; font-size: clamp(20px, 2.6vw, 36px); letter-spacing: -0.03em; text-align: right;">{{ wd.nextTitle }} →</span>
+                </a>
+              </sc-if>
+            </div>
+          </sc-if>
         </div>
       </sc-if>
 
@@ -920,6 +972,7 @@ const routeHash = (st) => {
   if (p === "home") return "";
   if (p === "artist") return "#/artist/" + encodeURIComponent(String(st.artist || "").toLowerCase());
   if (p === "artists") return "#/artists" + (st.cat && st.cat !== "ALL" ? "/" + String(st.cat).toLowerCase().replace(/\s+/g, "-") : "");
+  if (p === "work" && st.workOpen) return "#/work/" + st.workOpen;
   return "#/" + p;
 };
 const parseRoute = () => {
@@ -928,7 +981,8 @@ const parseRoute = () => {
   const p = parts[0];
   if (p === "artist" && parts[1]) return { page: "artist", artist: parts[1], heroIdx: 0 };
   if (p === "artists") return { page: "artists", cat: parts[1] && parts[1].toLowerCase() !== "era" ? parts[1].replace(/-/g, " ").toUpperCase() : "ALL", listPage: 0 };
-  if (["about", "work", "letter", "contact"].indexOf(p) >= 0) return { page: p };
+  if (p === "work") return { page: "work", workOpen: parts[1] && /^\d+$/.test(parts[1]) ? Number(parts[1]) : null };
+  if (["about", "letter", "contact"].indexOf(p) >= 0) return { page: p };
   return { page: "home" };
 };
 const slugify = (s) => "dino-" + s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -940,7 +994,7 @@ class Component extends DCLogic {
   nav(page, extra) {
     return (e) => {
       if (e && e.preventDefault) e.preventDefault();
-      const nx = Object.assign({ page: page, menuOpen: false, lb: null }, extra || {});
+      const nx = Object.assign({ page: page, menuOpen: false, lb: null, workOpen: null }, extra || {});
       this.setState(nx);
       try {
         const st = Object.assign({}, this.state, nx);
@@ -1219,7 +1273,7 @@ class Component extends DCLogic {
             const CATCOL = { "PURE": "#a9cff0", "HOT COLOR": "#f6c5d0", "STREET": "#a9a3d6", "DIRECTOR": "#dcdcdc", "ERA": "#d8eec2" };
             const items = list.length ? list.map((w) => ({
               title: w.title, sup: w.sup || "", date: w.year || "", cat: w.category || "", client: w.client || "",
-              role: w.role || "", desc: w.desc || "", img: w.image || "", link: w.link || "", color: w.color || CATCOL[String(w.section || "").toUpperCase()] || ""
+              role: w.role || "", desc: w.desc || "", img: w.image || "", link: w.link || "", color: w.color || CATCOL[String(w.section || "").toUpperCase()] || "", idx: all.indexOf(w) + 1
             })) : [
               { title: "Coming soon", sup: "01", date: "2027", cat: "Project", client: "DINOBIRD", role: "첫 프로젝트 공개 예정", desc: "다이노버드 아티스트와 함께한 첫 번째 작업이 곧 이곳에 올라옵니다." },
               { title: "Coming soon", sup: "02", date: "2027", cat: "Campaign", client: "DINOBIRD", role: "공개 예정", desc: "브랜드·광고·공연 협업 프로젝트를 준비하고 있습니다." },
@@ -1233,7 +1287,7 @@ class Component extends DCLogic {
               const rot = nar ? 0 : (i % 3 === 0 ? -0.35 : i % 3 === 1 ? 0.3 : -0.15);
               const shift = nar ? 0 : (i % 2 ? 6 : -4);
               const base = "position: relative; z-index: " + (i + 1) + "; background: " + bg + "; color: #111111; margin-top: " + (i === 0 ? "0" : (nar ? "-14px" : "-34px")) + "; max-height: " + (nar ? "none" : "236px") + "; overflow: hidden; transform: translateX(" + shift + "px) rotate(" + rot + "deg); box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 -6px 14px rgba(0, 0, 0, 0.06); transition: transform 260ms ease, max-height 420ms ease;";
-              const href = w.contact ? "#/contact" : (w.link || "#");
+              const href = w.contact ? "#/contact" : (w.link || (w.idx ? "#/work/" + w.idx : "#"));
               return {
                 title: w.title, sup: w.sup, hasSup: !!w.sup, date: w.date, cat: w.cat, client: w.client, role: w.role, desc: w.desc,
                 img: w.img || "", hasImg: !!w.img,
@@ -1241,9 +1295,31 @@ class Component extends DCLogic {
                 hover: nar ? "" : "z-index: " + (n + 5) + "; max-height: 900px; transform: translateX(" + shift + "px) translateY(-10px) rotate(0deg);",
                 grid: (nar ? "display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; padding: 18px 18px 30px;" : "display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.42fr) minmax(0, 0.9fr); gap: 20px; padding: 18px clamp(18px, 2vw, 28px) 44px;") + " text-decoration: none; color: inherit;",
                 href, target: w.link && !w.contact ? "_blank" : "_self",
-                click: (e) => { if (w.contact) { if (e && e.preventDefault) e.preventDefault(); this.nav("contact")(e); return; } if (!w.link && e && e.preventDefault) e.preventDefault(); }
+                click: (e) => { if (w.contact) { if (e && e.preventDefault) e.preventDefault(); this.nav("contact")(e); return; } if (w.idx && !w.link) { this.nav("work", { workOpen: w.idx })(e); return; } if (!w.link && e && e.preventDefault) e.preventDefault(); }
               };
             });
+          })(),
+          workList: !(s.workOpen && all[s.workOpen - 1]),
+          workDetail: !!(s.workOpen && all[s.workOpen - 1]),
+          wd: (() => {
+            const PAL2 = ["#f4d2d6", "#a9a3d6", "#ef7b6f", "#ffffff", "#f6c5d0", "#dcdcdc", "#fbf1a8", "#a9cff0"];
+            const i = (s.workOpen || 1) - 1, w = all[i] || {};
+            const bg = w.color || PAL2[i % PAL2.length];
+            const nx = all[i + 1];
+            let dday = "", hasCount = false;
+            if (w.countdown) { const t = Date.parse(w.countdown); if (!isNaN(t)) { const days = Math.ceil((t - Date.now()) / 864e5); hasCount = true; dday = days > 0 ? "D-" + days : days === 0 ? "D-DAY" : "SEE YOU AGAIN"; } }
+            const tick = (w.ticker || "COMING SOON ✦ DINOBIRD ✦ WE CREATE THE ERA ✦ ") ;
+            return {
+              title: w.title || "", kicker: (w.category || "NEWS").toUpperCase() + " " + (w.sup || String(i + 1).padStart(2, "0")), date: w.year || "",
+              bg, stamp: w.stamp || "SOON", hasCount, dday, countNote: w.countNote || "", lead: w.lead || w.desc || "",
+              ticker: Array(6).fill(tick).join(""),
+              info: (Array.isArray(w.info) ? w.info : []).map((r) => ({ k: r[0], v: r[1] })),
+              body: (Array.isArray(w.body) ? w.body : []).map((t) => ({ t })),
+              back: (e) => this.nav("work")(e),
+              goLetter: (e) => this.nav("letter")(e), goContact: (e) => this.nav("contact")(e),
+              hasNext: !!nx, nextTitle: nx ? nx.title : "", nextBg: nx ? (nx.color || PAL2[(i + 1) % PAL2.length]) : "#ffffff",
+              next: (e) => this.nav("work", { workOpen: i + 2 })(e)
+            };
           })(),
           workTabs: all.length ? cats.map((c) => ({ label: c, style: tabFF + (c === cur ? "color: #111111; font-weight: 700; border-bottom: 2px solid #111111;" : "color: #6b6b6b; font-weight: 500; border-bottom: 2px solid transparent;"), go: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ workCat: c }); } })) : [],
         };

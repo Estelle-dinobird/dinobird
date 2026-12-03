@@ -37,6 +37,7 @@
   a:hover { color: #6b6b6b; }
   ::selection { background: #111111; color: #ffffff; }
   @keyframes dinoFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dinoRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes dinoSpinPlain { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes dinoSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
   @keyframes dinoWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -791,12 +792,24 @@
           <sc-if value="{{ workDetail }}" hint-placeholder-val="{{ false }}">
             <div style="padding: clamp(18px, 3vw, 34px) 0 clamp(70px, 9vw, 130px); animation: dinoFade 420ms ease both;">
               <a href="#/work" onClick="{{ wd.back }}" style="display: inline-flex; align-items: center; gap: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em; color: #111111; text-decoration: none;" style-hover="color: #6b6b6b;">← WORK</a>
-              <section style="position: relative; margin-top: 18px; background: {{ wd.bg }}; color: #111111; overflow: hidden; padding: clamp(22px, 3.4vw, 48px) clamp(18px, 3.4vw, 48px) clamp(26px, 4vw, 56px);">
+<sc-if value="{{ wd.hasHero }}" hint-placeholder-val="{{ false }}">
+                <section style="margin-top: 18px; background: {{ wd.bg }}; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3vw, 40px) 0 clamp(26px, 3.4vw, 44px);">
+                  <img src="{{ wd.hero }}" alt="{{ wd.title }} 초대장" style="display: block; width: min(100%, 640px); height: auto; animation: dinoRise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;">
+                  <sc-if value="{{ wd.hasCount }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px; color: #fff6ee; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
+                      <span style="font-weight: 800; font-size: clamp(44px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.05em;">{{ wd.dday }}</span>
+                      <span style="font-weight: 600; font-size: 13px; letter-spacing: 0.04em;">{{ wd.countNote }}</span>
+                    </div>
+                  </sc-if>
+                </section>
+              </sc-if>
+              <sc-if value="{{ wd.noHero }}" hint-placeholder-val="{{ true }}">
+                            <section style="position: relative; margin-top: 18px; background: {{ wd.bg }}; color: #111111; overflow: hidden; padding: clamp(22px, 3.4vw, 48px) clamp(18px, 3.4vw, 48px) clamp(26px, 4vw, 56px);">
                 <div style="display: flex; justify-content: space-between; gap: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em;">
                   <span>{{ wd.kicker }}</span><span>{{ wd.date }}</span>
                 </div>
-                <h1 style="position: relative; z-index: 1; margin: clamp(40px, 7vw, 110px) 0 0; max-width: 11em; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 124px); line-height: 0.98; letter-spacing: -0.045em; word-break: keep-all;">{{ wd.title }}</h1>
-                <div aria-hidden="true" style="position: absolute; right: clamp(-30px, -1vw, 0px); top: clamp(56px, 8vw, 96px); width: clamp(120px, 15vw, 210px); height: clamp(120px, 15vw, 210px); animation: dinoSpinPlain 16s linear infinite;">
+                <h1 style="position: relative; z-index: 1; margin: clamp(40px, 7vw, 110px) 0 0; max-width: 11em; padding-right: clamp(84px, 10vw, 150px); font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: clamp(40px, 7.4vw, 124px); line-height: 0.98; letter-spacing: -0.045em; word-break: keep-all;">{{ wd.title }}</h1>
+                <div aria-hidden="true" style="position: absolute; right: clamp(16px, 3.4vw, 48px); top: clamp(48px, 6vw, 80px); width: clamp(76px, 8.5vw, 124px); height: clamp(76px, 8.5vw, 124px); animation: dinoSpinPlain 16s linear infinite;">
                   <svg viewBox="0 0 200 200" width="100%" height="100%"><defs><path id="dnStk" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs><circle cx="100" cy="100" r="96" fill="#111111"></circle><text fill="#ffffff" style="font: 800 19px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; letter-spacing: 4px;"><textPath href="#dnStk">COMING SOON · COMING SOON · </textPath></text><text x="100" y="114" text-anchor="middle" fill="#ffffff" style="font: 800 40px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;">{{ wd.stamp }}</text></svg>
                 </div>
                 <sc-if value="{{ wd.hasCount }}" hint-placeholder-val="{{ false }}">
@@ -807,8 +820,9 @@
                 </sc-if>
                 <p style="margin: clamp(24px, 3vw, 40px) 0 0; max-width: 34em; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 600; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.6; word-break: keep-all;">{{ wd.lead }}</p>
               </section>
+              </sc-if>
               <div aria-hidden="true" style="overflow: hidden; background: #111111; color: {{ wd.bg }}; padding: 10px 0; white-space: nowrap;">
-                <div style="display: inline-block; animation: dinoMarqL 26s linear infinite; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.18em;">{{ wd.ticker }}{{ wd.ticker }}</div>
+                <div style="display: inline-block; animation: dinoMarqL 70s linear infinite; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.18em;">{{ wd.ticker }}{{ wd.ticker }}</div>
               </div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(28px, 4vw, 64px); padding-top: clamp(34px, 5vw, 64px);">
                 <dl style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
@@ -1310,6 +1324,7 @@ class Component extends DCLogic {
             if (w.countdown) { const t = Date.parse(w.countdown); if (!isNaN(t)) { const days = Math.ceil((t - Date.now()) / 864e5); hasCount = true; dday = days > 0 ? "D-" + days : days === 0 ? "D-DAY" : "SEE YOU AGAIN"; } }
             const tick = (w.ticker || "COMING SOON ✦ DINOBIRD ✦ WE CREATE THE ERA ✦ ") ;
             return {
+              hasHero: !!w.hero, noHero: !w.hero, hero: w.hero || "",
               title: w.title || "", kicker: (w.category || "NEWS").toUpperCase() + " " + (w.sup || String(i + 1).padStart(2, "0")), date: w.year || "",
               bg, stamp: w.stamp || "SOON", hasCount, dday, countNote: w.countNote || "", lead: w.lead || w.desc || "",
               ticker: Array(6).fill(tick).join(""),

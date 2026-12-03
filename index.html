@@ -793,8 +793,8 @@
             <div style="padding: clamp(18px, 3vw, 34px) 0 clamp(70px, 9vw, 130px); animation: dinoFade 420ms ease both;">
               <a href="#/work" onClick="{{ wd.back }}" style="display: inline-flex; align-items: center; gap: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em; color: #111111; text-decoration: none;" style-hover="color: #6b6b6b;">← WORK</a>
 <sc-if value="{{ wd.hasHero }}" hint-placeholder-val="{{ false }}">
-                <section style="margin-top: 18px; background: {{ wd.bg }}; display: flex; flex-direction: column; align-items: center; padding: clamp(18px, 3vw, 40px) 0 clamp(26px, 3.4vw, 44px);">
-                  <img src="{{ wd.hero }}" alt="{{ wd.title }} 초대장" style="display: block; width: min(100%, 640px); height: auto; animation: dinoRise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;">
+                <section style="margin-top: 18px; background: {{ wd.bg }}; display: flex; flex-direction: column; align-items: center; padding: 0 0 clamp(26px, 3.4vw, 44px);">
+                  <img src="{{ wd.hero }}" alt="{{ wd.title }} 초대장" style="display: block; width: min(100%, 1200px); height: auto; animation: dinoRise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;">
                   <sc-if value="{{ wd.hasCount }}" hint-placeholder-val="{{ false }}">
                     <div style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px; color: {{ wd.heroInk }}; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;">
                       <span style="font-weight: 800; font-size: clamp(44px, 6vw, 88px); line-height: 0.9; letter-spacing: -0.05em;">{{ wd.dday }}</span>
@@ -844,7 +844,7 @@
                 </div>
               </div>
               <sc-if value="{{ wd.hasNext }}" hint-placeholder-val="{{ false }}">
-                <a href="#" onClick="{{ wd.next }}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(44px, 6vw, 80px); padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px); background: {{ wd.nextBg }}; color: #111111; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;" style-hover="transform: translateY(-4px);">
+                <a href="#" onClick="{{ wd.next }}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(44px, 6vw, 80px); padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 28px); background: {{ wd.nextBg }}; color: {{ wd.nextInk }}; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;" style-hover="transform: translateY(-4px);">
                   <span style="font-weight: 700; font-size: 11px; letter-spacing: 0.24em;">NEXT</span>
                   <span style="font-weight: 800; font-size: clamp(20px, 2.6vw, 36px); letter-spacing: -0.03em; text-align: right;"><sc-for list="{{ wd.nextParts }}" as="tp" hint-placeholder-count="1">{{ tp.t }}<sc-if value="{{ tp.ring }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-block; width: 0.22em; height: 0.22em; border: 0.055em solid currentColor; border-radius: 50%; box-sizing: border-box; margin-left: 0.06em; vertical-align: baseline;"></span></sc-if></sc-for> →</span>
                 </a>
@@ -1284,11 +1284,11 @@ class Component extends DCLogic {
         const tabFF = "font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 12.5px; letter-spacing: 0.12em; padding: 6px 0; text-decoration: none; ";
         return {
           workBands: (() => {
-            const PAL = ["#f4d2d6", "#a9a3d6", "#ef7b6f", "#ffffff", "#f6c5d0", "#dcdcdc", "#fbf1a8", "#a9cff0"];
+            const PAL = ["#f1f0ec", "#e3e2de", "#fafaf8", "#d8d7d3"];
             const CATCOL = { "PURE": "#a9cff0", "HOT COLOR": "#f6c5d0", "STREET": "#a9a3d6", "DIRECTOR": "#dcdcdc", "ERA": "#d8eec2" };
             const items = list.length ? list.map((w) => ({
               title: w.title, sup: w.sup || "", date: w.year || "", cat: w.category || "", client: w.client || "",
-              role: w.role || "", desc: w.desc || "", img: w.image || "", link: w.link || "", color: w.color || CATCOL[String(w.section || "").toUpperCase()] || "", idx: all.indexOf(w) + 1
+              role: w.role || "", desc: w.desc || "", img: w.image || "", link: w.link || "", color: w.bandColor || "", ink: w.bandInk || "", idx: all.indexOf(w) + 1
             })) : [
               { title: "Coming soon", sup: "01", date: "2027", cat: "Project", client: "DINOBIRD", role: "첫 프로젝트 공개 예정", desc: "다이노버드 아티스트와 함께한 첫 번째 작업이 곧 이곳에 올라옵니다." },
               { title: "Coming soon", sup: "02", date: "2027", cat: "Campaign", client: "DINOBIRD", role: "공개 예정", desc: "브랜드·광고·공연 협업 프로젝트를 준비하고 있습니다." },
@@ -1301,7 +1301,7 @@ class Component extends DCLogic {
               const bg = w.color || PAL[i % PAL.length];
               const rot = nar ? 0 : (i % 3 === 0 ? -0.35 : i % 3 === 1 ? 0.3 : -0.15);
               const shift = nar ? 0 : (i % 2 ? 6 : -4);
-              const base = "position: relative; z-index: " + (i + 1) + "; background: " + bg + "; color: #111111; margin-top: " + (i === 0 ? "0" : (nar ? "-14px" : "-34px")) + "; max-height: " + (nar ? "none" : "236px") + "; overflow: hidden; transform: translateX(" + shift + "px) rotate(" + rot + "deg); box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 -6px 14px rgba(0, 0, 0, 0.06); transition: transform 260ms ease, max-height 420ms ease;";
+              const base = "position: relative; z-index: " + (i + 1) + "; background: " + bg + "; color: " + (w.ink || "#111111") + "; margin-top: " + (i === 0 ? "0" : (nar ? "-14px" : "-34px")) + "; max-height: " + (nar ? "none" : "236px") + "; overflow: hidden; transform: translateX(" + shift + "px) rotate(" + rot + "deg); box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 -6px 14px rgba(0, 0, 0, 0.06); transition: transform 260ms ease, max-height 420ms ease;";
               const href = w.contact ? "#/contact" : (w.link || (w.idx ? "#/work/" + w.idx : "#"));
               return {
                 title: w.title, tparts: ringParts(w.title), sup: w.sup, hasSup: !!w.sup, date: w.date, cat: w.cat, client: w.client, role: w.role, desc: w.desc,
@@ -1317,9 +1317,9 @@ class Component extends DCLogic {
           workList: !(s.workOpen && all[s.workOpen - 1]),
           workDetail: !!(s.workOpen && all[s.workOpen - 1]),
           wd: (() => {
-            const PAL2 = ["#f4d2d6", "#a9a3d6", "#ef7b6f", "#ffffff", "#f6c5d0", "#dcdcdc", "#fbf1a8", "#a9cff0"];
+            const PAL2 = ["#f1f0ec", "#e3e2de", "#fafaf8", "#d8d7d3"];
             const i = (s.workOpen || 1) - 1, w = all[i] || {};
-            const bg = w.pageBg || w.color || PAL2[i % PAL2.length];
+            const bg = w.pageBg || w.bandColor || PAL2[i % PAL2.length];
             const nx = all[i + 1];
             let dday = "", hasCount = false;
             if (w.countdown) { const t = Date.parse(w.countdown); if (!isNaN(t)) { const days = Math.ceil((t - Date.now()) / 864e5); hasCount = true; dday = days > 0 ? "D-" + days : days === 0 ? "D-DAY" : "SEE YOU AGAIN"; } }
@@ -1333,7 +1333,7 @@ class Component extends DCLogic {
               body: (Array.isArray(w.body) ? w.body : []).map((t) => ({ t })),
               back: (e) => this.nav("work")(e),
               goLetter: (e) => this.nav("letter")(e), goContact: (e) => this.nav("contact")(e),
-              hasNext: !!nx, nextTitle: nx ? nx.title : "", nextBg: nx ? (nx.color || PAL2[(i + 1) % PAL2.length]) : "#ffffff",
+              hasNext: !!nx, nextTitle: nx ? nx.title : "", nextBg: nx ? (nx.bandColor || PAL2[(i + 1) % PAL2.length]) : "#ffffff", nextInk: nx ? (nx.bandInk || "#111111") : "#111111",
               next: (e) => this.nav("work", { workOpen: i + 2 })(e)
             };
           })(),

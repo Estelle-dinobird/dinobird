@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <style>
   body { word-break: keep-all; overflow-wrap: break-word; }
-  @media (max-width: 600px) { .dn-agency { display: none !important; } }
+  @media (max-width: 600px) { .dn-agency { display: none !important; } .wk-lede { text-align: left !important; margin-left: 0 !important; } }
   body { margin: 0; background: #ffffff; color: #111111; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
   :root { --font-heading: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
   button, input, textarea, select { font-family: inherit; }
@@ -756,7 +756,7 @@
               <span style="font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.24em; color: #6b6b6b; white-space: nowrap;">DINOBIRD ISSUE 2026 — PORTFOLIO</span>
               <h1 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; font-size: clamp(72px, 15vw, 250px); line-height: 0.8; letter-spacing: -0.055em; color: #111111;">WORK</h1>
             </div>
-            <p style="margin: 0 0 6px; flex: 1 1 240px; max-width: 360px; margin-left: auto; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.3; color: #111111; text-align: right; text-wrap: pretty;">Stages, films and campaigns we have moved.</p>
+            <p class="wk-lede" style="margin: 0 0 6px; flex: 1 1 240px; max-width: 360px; margin-left: auto; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.3; color: #111111; text-align: right; text-wrap: pretty;">Stages, films and campaigns we have moved.</p>
           </header>
           <div style="display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 16px 0 6px;">
             <sc-for list="{{ workTabs }}" as="t" hint-placeholder-count="4">
@@ -768,19 +768,19 @@
               <article style="{{ w.band }}" style-hover="{{ w.hover }}">
                 <a href="{{ w.href }}" target="{{ w.target }}" rel="noopener" onClick="{{ w.click }}" style="{{ w.grid }}">
                   <div style="min-width: 0;">
-                    <h2 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: clamp(24px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.025em; word-break: keep-all;"><sc-for list="{{ w.tparts }}" as="tp" hint-placeholder-count="1">{{ tp.t }}<sc-if value="{{ tp.ring }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-block; width: 0.22em; height: 0.22em; border: 0.055em solid currentColor; border-radius: 50%; box-sizing: border-box; margin-left: 0.06em; vertical-align: baseline;"></span></sc-if></sc-for><sc-if value="{{ w.hasSup }}" hint-placeholder-val="{{ false }}"><span style="font-size: 0.42em; letter-spacing: 0.02em; vertical-align: 0.15em; margin-left: 0.35em;">{{ w.sup }}</span></sc-if></h2>
+                    <h2 style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.025em; word-break: keep-all;"><sc-for list="{{ w.tparts }}" as="tp" hint-placeholder-count="1">{{ tp.t }}<sc-if value="{{ tp.ring }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-block; width: 0.22em; height: 0.22em; border: 0.055em solid currentColor; border-radius: 50%; box-sizing: border-box; margin-left: 0.06em; vertical-align: baseline;"></span></sc-if></sc-for><sc-if value="{{ w.hasSup }}" hint-placeholder-val="{{ false }}"><span style="font-size: 0.42em; letter-spacing: 0.02em; vertical-align: 0.15em; margin-left: 0.35em;">{{ w.sup }}</span></sc-if></h2>
                     <sc-if value="{{ w.hasImg }}" hint-placeholder-val="{{ false }}">
                       <div style="position: relative; margin-top: 14px; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; background: rgba(0, 0, 0, 0.08);">
                         <img src="{{ w.img }}" alt="{{ w.title }}" loading="lazy" onError="{{ hideImg }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
                       </div>
                     </sc-if>
                   </div>
-                  <div style="min-width: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 13.5px; line-height: 1.45;">
+                  <div style="{{ w.meta }}">
                     <p style="margin: 0;">{{ w.date }}</p>
                     <p style="margin: 0;">{{ w.cat }}</p>
                     <p style="margin: 0;">{{ w.client }}</p>
                   </div>
-                  <div style="min-width: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 13.5px; line-height: 1.5;">
+                  <div style="{{ w.roleBox }}">
                     <p style="margin: 0; font-weight: 600;">{{ w.role }}</p>
                     <p style="margin: 6px 0 0; text-wrap: pretty; word-break: keep-all;">{{ w.desc }}</p>
                   </div>
@@ -1299,16 +1299,18 @@ class Component extends DCLogic {
             const n = items.length;
             return items.map((w, i) => {
               const bg = w.color || PAL[i % PAL.length];
-              const rot = nar ? 0 : (i % 3 === 0 ? -0.35 : i % 3 === 1 ? 0.3 : -0.15);
-              const shift = nar ? 0 : (i % 2 ? 6 : -4);
-              const base = "position: relative; z-index: " + (i + 1) + "; background: " + bg + "; color: " + (w.ink || "#111111") + "; margin-top: " + (i === 0 ? "0" : (nar ? "-14px" : "-34px")) + "; max-height: " + (nar ? "none" : "236px") + "; overflow: hidden; transform: translateX(" + shift + "px) rotate(" + rot + "deg); box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 -6px 14px rgba(0, 0, 0, 0.06); transition: transform 260ms ease, max-height 420ms ease;";
+              const rot = nar ? (i % 3 === 0 ? -0.6 : i % 3 === 1 ? 0.5 : -0.3) : (i % 3 === 0 ? -0.35 : i % 3 === 1 ? 0.3 : -0.15);
+              const shift = nar ? (i % 2 ? 3 : -2) : (i % 2 ? 6 : -4);
+              const base = "position: relative; z-index: " + (i + 1) + "; background: " + bg + "; color: " + (w.ink || "#111111") + "; margin-top: " + (i === 0 ? "0" : (nar ? "-22px" : "-34px")) + "; max-height: " + (nar ? "210px" : "236px") + "; overflow: hidden; transform: translateX(" + shift + "px) rotate(" + rot + "deg); box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06), 0 -6px 14px rgba(0, 0, 0, 0.06); transition: transform 260ms ease, max-height 420ms ease;";
               const href = w.contact ? "#/contact" : (w.link || (w.idx ? "#/work/" + w.idx : "#"));
               return {
                 title: w.title, tparts: ringParts(w.title), sup: w.sup, hasSup: !!w.sup, date: w.date, cat: w.cat, client: w.client, role: w.role, desc: w.desc,
                 img: w.img || "", hasImg: !!w.img,
                 band: base,
                 hover: nar ? "" : "z-index: " + (n + 5) + "; max-height: 900px; transform: translateX(" + shift + "px) translateY(-10px) rotate(0deg);",
-                grid: (nar ? "display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; padding: 18px 18px 30px;" : "display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.42fr) minmax(0, 0.9fr); gap: 20px; padding: 18px clamp(18px, 2vw, 28px) 44px;") + " text-decoration: none; color: inherit;",
+                meta: "min-width: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height: 1.45; " + (nar ? "order: -1; display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 11px; letter-spacing: 0.04em; opacity: 0.7;" : "font-size: 13.5px;"),
+                roleBox: "min-width: 0; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height: 1.5; " + (nar ? "font-size: 13px;" : "font-size: 13.5px;"),
+                grid: (nar ? "display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 40px;" : "display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.42fr) minmax(0, 0.9fr); gap: 20px; padding: 18px clamp(18px, 2vw, 28px) 44px;") + " text-decoration: none; color: inherit;",
                 href, target: w.link && !w.contact ? "_blank" : "_self",
                 click: (e) => { if (w.contact) { if (e && e.preventDefault) e.preventDefault(); this.nav("contact")(e); return; } if (w.idx && !w.link) { this.nav("work", { workOpen: w.idx })(e); return; } if (!w.link && e && e.preventDefault) e.preventDefault(); }
               };

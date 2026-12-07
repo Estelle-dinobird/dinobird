@@ -111,6 +111,7 @@
         <div style="position: relative; width: 100%; height: calc(100svh - 125px); min-height: 320px; overflow: hidden; background: #111111; container-type: size;">
           <video ref="{{ videoRef }}" data-dino-hero="1" src="{{ heroSrc }}" poster="{{ heroPoster }}" onError="{{ onHeroError }}" preload="auto" playsinline="" webkit-playsinline="" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" disablePictureInPicture="{{ true }}" style="{{ heroVideoStyle }}"></video>
           <div style="{{ heroOverlayStyle }}"></div>
+          <div aria-hidden="true" style="{{ heroLoaderStyle }}"><img src="media/logo-light.png" alt="" style="width: clamp(150px, 18vw, 260px); height: auto; display: block;"></div>
           <button type="button" onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" title="{{ soundLabel }}" style="position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; background: none; border: none; cursor: pointer; padding: 4px; opacity: 0.85;" style-hover="opacity: 1; color: #6b6b6b;">
             <sc-if value="{{ muted }}" hint-placeholder-val="{{ true }}">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
@@ -1082,6 +1083,9 @@ class Component extends DCLogic {
     try { const r = parseRoute(); if (r.page !== "home") this.setState(r); } catch (err) {}
     this._onPop = () => { try { this.setState(Object.assign({ menuOpen: false, lb: null }, parseRoute())); } catch (err) {} };
     window.addEventListener("popstate", this._onPop);
+    this._onHeroPlaying = (e) => { const t = e && e.target; if (t && t.matches && t.matches("video[data-dino-hero]") && !this.state.heroReady) this.setState({ heroReady: true }); };
+    document.addEventListener("playing", this._onHeroPlaying, true);
+    setTimeout(() => { const v = document.querySelector("video[data-dino-hero]"); if (v && !v.paused && v.readyState > 2 && !this.state.heroReady) this.setState({ heroReady: true }); }, 0);
     this._onResize = () => { const nn = window.innerWidth < 760; const md = window.innerWidth < 1100; if (nn !== !!this.state.narrow || md !== !!this.state.mid) this.setState({ narrow: nn, mid: md }); };
     window.addEventListener("resize", this._onResize);
     this._onResize();
@@ -1128,6 +1132,7 @@ class Component extends DCLogic {
 
   componentWillUnmount() {
     clearInterval(this._keepAlive);
+    document.removeEventListener("playing", this._onHeroPlaying, true);
     document.removeEventListener('visibilitychange', this._onVis);
     window.removeEventListener("storage", this._onStore);
     clearTimeout(this._waitCloud);
@@ -1255,7 +1260,8 @@ class Component extends DCLogic {
 
     return {
       isHome: s.page === "home",
-      heroPoster: (!(s.cms && s.cms.heroFile) || (s.cms && s.cms.heroFile === "media/hero-1080.mp4")) ? "media/hero-poster.jpg" : undefined,
+      heroPoster: undefined,
+      heroLoaderStyle: "position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #111111; pointer-events: none; transition: opacity 700ms ease, visibility 0s linear " + (s.heroReady ? "700ms" : "0s") + "; opacity: " + (s.heroReady ? 0 : 1) + "; visibility: " + (s.heroReady ? "hidden" : "visible") + ";",
       heroSrc: this.heroCandidates()[Math.min(s.heroTry || 0, this.heroCandidates().length - 1)] || undefined,
       onHeroError: () => {
         const n = (this.state.heroTry || 0) + 1;
